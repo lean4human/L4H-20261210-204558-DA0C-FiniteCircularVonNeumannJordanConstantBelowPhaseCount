@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The phase count $m$ and dimension $n$ are integers with $m\\ge 2$ and $1\\le n<m$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ m n : ℕ, 2 ≤ m → 0 < n → n < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equip $\\ell_\\infty^n=\\mathbb C^n$ with $\\lVert x\\rVert_\\infty=\\max_{0\\le j<n}|x_j|$ and put $\\omega_m=\\exp(2\\pi i/m)$.",
+      "id": "complex-sup-norm-and-roots",
+      "lean_fragment": "let α : ℝ := Real.pi / (m : ℝ)\n    let ω : ℂ := Complex.exp (((2 * α : ℝ) : ℂ) * Complex.I)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC_{\\mathrm{NJ}}^{[m]}(\\ell_\\infty^n)=\n\\sup_{(x,y)\\ne(0,0)}\n\\frac{\\frac{1}{m}\\sum_{k=0}^{m-1}\\lVert x+\\omega_m^k y\\rVert_\\infty^2}\n{\\lVert x\\rVert_\\infty^2+\\lVert y\\rVert_\\infty^2}.\n$$",
+      "id": "finite-upper-constant",
+      "lean_fragment": "let phaseQuotients : Set ℝ :=\n      {c : ℝ | ∃ x y : Fin n → ℂ, (x, y) ≠ (0, 0) ∧\n        c = (Finset.sum Finset.univ (fun k : Fin m => ‖x + ω ^ k.val • y‖ ^ 2) / (m : ℝ)) /\n          (‖x‖ ^ 2 + ‖y‖ ^ 2)}\n    sSup phaseQuotients",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $m=nq+r$ with $0\\le r<n$.",
+      "id": "quotient-and-remainder",
+      "lean_fragment": "let q : ℕ := m / n\n    let r : ℕ := m % n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nC_{\\mathrm{NJ}}^{[m]}(\\ell_\\infty^n)\n=1+\\frac{(n-r)\\sin(q\\pi/m)+r\\sin((q+1)\\pi/m)}{m\\sin(\\pi/m)}.\n$$",
+      "id": "exact-value",
+      "lean_fragment": "sSup phaseQuotients =\n      1 + (((n - r : ℕ) : ℝ) * Real.sin ((q : ℝ) * α) +\n        (r : ℝ) * Real.sin (((q + 1 : ℕ) : ℝ) * α)) / ((m : ℝ) * Real.sin α)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f3fa657404935d5c69c38cb8332e8324ddcfe34a",
+  "reading": {
+    "en": {
+      "contribution": "The proposition gives a quotient–remainder sine formula for every allowed phase count and dimension. It computes the supremum of the mean squared norm over nonzero vector pairs. The fixed Trureturing theorem proves the value by an upper estimate and attainment.",
+      "credit": "Haiying Li, Yijia Zhao and Yongjin Li formulate the question in arXiv:2611.29266v1, Section 11(4), and define the finite constant in (3.1). Trureturing’s Blueprint Theorem 1.4 and FiniteCircular.circularConstant_eq supply the exact formula and its proof.",
+      "motivation": "Li, Zhao and Li ask for the optimized finite-phase upper circular von Neumann–Jordan constant of complex sup-norm spaces when the dimension is smaller than the phase count. Their approximation theorem controls the discrepancy from the full-circle value, while the exact finite value varies with both integral parameters.",
+      "statement": "Equip $\\ell_\\infty^n=\\mathbb C^n$ with $\\lVert x\\rVert_\\infty=\\max_{0\\le j<n}|x_j|$ and put $\\omega_m=\\exp(2\\pi i/m)$. Compute the finite upper circular von Neumann–Jordan constant\n\n$$\nC_{\\mathrm{NJ}}^{[m]}(\\ell_\\infty^n)=\n\\sup_{(x,y)\\ne(0,0)}\n\\frac{\\frac{1}{m}\\sum_{k=0}^{m-1}\\lVert x+\\omega_m^k y\\rVert_\\infty^2}\n{\\lVert x\\rVert_\\infty^2+\\lVert y\\rVert_\\infty^2}.\n$$\n\nWrite $m=nq+r$ with $0\\le r<n$. Establish the following exact value.\n\n$$\nC_{\\mathrm{NJ}}^{[m]}(\\ell_\\infty^n)\n=1+\\frac{(n-r)\\sin(q\\pi/m)+r\\sin((q+1)\\pi/m)}{m\\sin(\\pi/m)}.\n$$",
+      "title": "Finite upper circular von Neumann–Jordan constant for complex sup-norm spaces of dimension below the phase count"
+    },
+    "zh": {
+      "contribution": "冻结命题用自然数商和余数表示精确的正弦闭式，覆盖所有允许的相位数和维数，以及所有非双零复向量对。固定上游定理以一致上界及取到上界的向量对证明此等式。",
+      "credit": "原始提问者为 Haiying Li、Yijia Zhao 和 Yongjin Li，见 arXiv:2611.29266v1 第 11 节第（4）项，定义见公式（3.1）。精确闭式及证明归于 Trureturing 固定提交的 Blueprint 定理 1.4 与 FiniteCircular.circularConstant_eq。",
+      "motivation": "Li、Zhao 和 Li 在相位数大于复上确界范数空间维数的情形下，询问有限相位上圆周冯·诺依曼–若尔当常数的精确值。论文的近似定理控制有限相位值与整圆平均值的差异，原问题要求计算每组允许参数的精确值。",
+      "statement": "在 $\\ell_\\infty^n=\\mathbb C^n$ 上取范数 $\\lVert x\\rVert_\\infty=\\max_{0\\le j<n}|x_j|$，并令 $\\omega_m=\\exp(2\\pi i/m)$。计算如下定义的有限上圆周冯·诺依曼–若尔当常数。\n\n$$\nC_{\\mathrm{NJ}}^{[m]}(\\ell_\\infty^n)=\n\\sup_{(x,y)\\ne(0,0)}\n\\frac{\\frac{1}{m}\\sum_{k=0}^{m-1}\\lVert x+\\omega_m^k y\\rVert_\\infty^2}\n{\\lVert x\\rVert_\\infty^2+\\lVert y\\rVert_\\infty^2}.\n$$\n\n取商和余数使 $m=nq+r$，其中 $0\\le r<n$。证明该常数的精确值为\n\n$$\nC_{\\mathrm{NJ}}^{[m]}(\\ell_\\infty^n)\n=1+\\frac{(n-r)\\sin(q\\pi/m)+r\\sin((q+1)\\pi/m)}{m\\sin(\\pi/m)}.\n$$",
+      "title": "维数小于相位数时复上确界范数空间的有限上圆周冯·诺依曼–若尔当常数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204558-DA0C-FiniteCircularVonNeumannJordanConstantBelowPhaseCount",
+  "review_scope": {
+    "boundary_cases": "The target includes n=1, m=2 when allowed, r=0 and pairs with one zero component. The denominator is positive for every admitted vector pair, and the sine divisor is positive for m≥2.",
+    "correspondence": {
+      "conclusion": "For each permitted pair the target equates the supremum to the quotient–remainder sine expression stated by the fixed upstream theorem. Equality in this direction computes the constant.",
+      "correspondence": "The manuscript and target match equation (3.1) term by term. The root powers are indexed by Fin m, the quotient is averaged before dividing by the total norm square, and sSup optimizes over real quotient values. The right side follows the precise fixed upstream theorem statement.",
+      "definitions": "The carrier Fin n → ℂ, finite product norm, m-th root Complex.exp of 2πi/m, full Fin m sum and real supremum over all pairs except (0,0) implement the original definition. Natural division and remainder encode the displayed closed form.",
+      "hypotheses": "The complete parameter domain is m,n natural numbers with m ≥ 2 and 0 < n < m, equivalent to the manuscript’s integer constraints. No additional normalization or vector-pair restriction is imposed.",
+      "reviewer": "site-review-xKr5KE3OnGXqBgbbuMLs0fXYSrlKu1wchfxYIzxFM0o",
+      "scope": "The original Section 11(4) computation is covered in full. Other questions concerning continuous-phase constants, p-circular constants and Schatten classes are separately documented in the source review evidence. Original authors receive source credit and Trureturing receives prior-solution credit.",
+      "source_statement": "Section 11(4), page 29 of arXiv:2611.29266v1 asks to compute the finite upper constants of complex sup-norm spaces in the region n < m. Equation (3.1) defines the exact optimized quantity."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the proposition using finite products, complex arithmetic, finite sums, natural division and remainder, real sine and supremum. The prepared proof cites the fixed Trureturing theorem covering all positive dimensions and m≥2.",
+    "domains": "The scalar field is ℂ, vectors use Fin n with the sup norm, m and n are natural numbers satisfying the manuscript integer restrictions, and quotient values and supremum lie in ℝ.",
+    "nonvacuity": "Each m≥2 admits n=1. In every positive dimension a vector with constant coordinate one paired with zero witnesses an admitted quotient of 1. The universal triangle bound of 2 ensures a bounded nonempty set for the supremum.",
+    "preparer": "site-publication-f3fa657404935d5c69c38cb8332e8324ddcfe34a",
+    "reviewer": "site-review-xKr5KE3OnGXqBgbbuMLs0fXYSrlKu1wchfxYIzxFM0o",
+    "source_sha256": "37f3a12cd9dbfc96d621cc67d8c14befea5f56026d1e2dcb1de0a111d929e937",
+    "target_digest": "3e110c08371d29f94ba772a9aaccc06307980056419810eec49d0af8840c958f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haiying Li",
+      "Yijia Zhao",
+      "Yongjin Li"
+    ],
+    "locator": "arXiv:2611.29266v1, 22 November 2026, Section 11, item (4), PDF page 29. The finite upper constant is defined in equation (3.1), PDF page 6.",
+    "path": "README.md",
+    "prior_credit": "Haiying Li, Yijia Zhao and Yongjin Li define the finite upper constant in equation (3.1), give an approximation bound in Theorem 3.4 and pose the exact computation in Section 11, item (4). The stated quotient–remainder formula and the explicit attaining pair come from Trureturing’s FiniteCircular.circularConstant_eq and its supporting theorems.",
+    "revision": "f3fa657404935d5c69c38cb8332e8324ddcfe34a",
+    "sha256": "37f3a12cd9dbfc96d621cc67d8c14befea5f56026d1e2dcb1de0a111d929e937"
+  },
+  "source_digest": "37f3a12cd9dbfc96d621cc67d8c14befea5f56026d1e2dcb1de0a111d929e937",
+  "sources": {
+    "README.md": {
+      "sha256": "37f3a12cd9dbfc96d621cc67d8c14befea5f56026d1e2dcb1de0a111d929e937"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, 2 ≤ m → 0 < n → n < m →\n    let α : ℝ := Real.pi / (m : ℝ)\n    let ω : ℂ := Complex.exp (((2 * α : ℝ) : ℂ) * Complex.I)\n    let q : ℕ := m / n\n    let r : ℕ := m % n\n    let phaseQuotients : Set ℝ :=\n      {c : ℝ | ∃ x y : Fin n → ℂ, (x, y) ≠ (0, 0) ∧\n        c = (Finset.sum Finset.univ (fun k : Fin m => ‖x + ω ^ k.val • y‖ ^ 2) / (m : ℝ)) /\n          (‖x‖ ^ 2 + ‖y‖ ^ 2)}\n    sSup phaseQuotients =\n      1 + (((n - r : ℕ) : ℝ) * Real.sin ((q : ℝ) * α) +\n        (r : ℝ) * Real.sin (((q + 1 : ℕ) : ℝ) * α)) / ((m : ℝ) * Real.sin α)\n",
+    "state": "preparing",
+    "target_digest": "3e110c08371d29f94ba772a9aaccc06307980056419810eec49d0af8840c958f"
+  },
+  "target_id": "proposition"
+}

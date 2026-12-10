@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest allowed pair is m = 2, n = 1. Dimension one remains included, and n = m or n = 0 lies outside the region explicitly asked about in Section 11(4).",
+      "clause": "parameter-domain",
+      "conclusion": "For each allowed pair of parameters, the subsequent definitions and supremum equality are required. No particular dimension or phase count is chosen by the proposition.",
+      "definitions": "The paper describes a nonzero complex Banach space and positive integral phase count. Fin n → ℂ has positive dimension exactly when n > 0, and 2 ≤ m ensures an admissible phase count.",
+      "dependencies": "The parameter conditions are expressed using Mathlib natural numbers and their order. They use no solution-specific assumptions or imported theorem as a hypothesis.",
+      "hypotheses": "The three consecutive implications 2 ≤ m, 0 < n and n < m enforce the complete original range. The natural-number domain is equivalent to the manuscript’s restricted integer domain.",
+      "nonvacuity": "For every m ≥ 2, choosing n = 1 satisfies all three assumptions, so the universal claim has admissible instances. The positive dimension also supplies a coordinate for a nonzero vector.",
+      "quantifiers": "The statement covers every integer phase count m and dimension n satisfying m ≥ 2 and 1 ≤ n < m. Lean universally quantifies over both natural numbers and then assumes precisely those inequalities.",
+      "scope_and_credit": "The phase restriction is exactly the region n < m in Li, Zhao and Li, Section 11(4), with the positive dimension and phase condition from Section 3. The broader upstream result is specialized to this range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the product norm is the complex modulus. For m = 2, the two powers at k = 0 and k = 1 are the phases 1 and −1.",
+      "clause": "complex-sup-norm-and-roots",
+      "conclusion": "The finite quotient is formed using this complex sup norm and the powers of the fixed root of unity. Complex scalar multiplication acts coordinatewise on each vector.",
+      "definitions": "Mathlib’s finite product norm on Fin n → ℂ is the maximum coordinate modulus. α := Real.pi / m and Complex.exp of 2α times Complex.I denote the same root exp(2πi/m).",
+      "dependencies": "The relevant definitions come from Mathlib’s finite product norm, complex exponential, real π and scalar multiplication. The fixed upstream phaseVector uses root m raised to k with the same scalar action.",
+      "hypotheses": "The assumptions m ≥ 2 and n > 0 ensure that the root angle is defined with a positive denominator and that Fin n has at least one coordinate for the maximum.",
+      "nonvacuity": "The all-ones vector is nonzero because Fin n is inhabited, so the specified normed space and its admissible vector-pair set are nonempty.",
+      "quantifiers": "For each admissible m and n, α and ω are determined by m, and the subsequent vector variables range over all functions from Fin n to the complex numbers.",
+      "scope_and_credit": "The finite root is defined on page 6 of Li, Zhao and Li and the complex sup-norm carrier is used in Theorem 7.3. The frozen manuscript spells out their carrier and root explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs with exactly one zero vector are included and yield quotient 1. The pair of two zero vectors is excluded. For m = 2, the sum has the two expected phase terms.",
+      "clause": "finite-upper-constant",
+      "conclusion": "The left side of the exact-value claim is sSup phaseQuotients, precisely the upper finite-phase constant C_NJ^[m] of equation (3.1), over all admissible vector pairs.",
+      "definitions": "The set phaseQuotients encodes the quotient in paper equation (3.1). Its numerator is the sum of squared norms divided by m, its denominator is the sum of the squared input norms, and sSup is the real supremum.",
+      "dependencies": "The Lean definitions use Finset.sum over Fin m, complex scalar multiplication, the product norm and the real sSup of a set. The corresponding upstream quotient and circularConstant are at lines 221–226.",
+      "hypotheses": "The sole vector-pair condition is (x,y) ≠ (0,0), which yields a strictly positive denominator. The independent m ≥ 2 condition makes the averaging denominator positive.",
+      "nonvacuity": "The pair of the vector with every coordinate equal to one and the zero vector witnesses a quotient value of 1. The triangle inequality and (a+b)^2 ≤ 2(a^2+b^2) bound all quotient values above by 2, giving an ordinary finite real supremum.",
+      "quantifiers": "For every admissible m and n the set comprehension ranges over all real quotient values witnessed by vectors x and y in Fin n → ℂ. The Fin m sum ranges over exactly k = 0 through m−1.",
+      "scope_and_credit": "Equation (3.1) on page 6 of Li, Zhao and Li defines the upper constant with this supremum. Equation (3.2) concerns a lower constant and is a separate mathematical quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Divisibility n ∣ m gives r = 0, with its weighted sine term zero. When n = 1, q = m and r = 0, as required by the manuscript.",
+      "clause": "quotient-and-remainder",
+      "conclusion": "The q and r in the exact-value formula denote the unique Euclidean quotient and remainder, so the displayed closed form is a fully specified function of m and n.",
+      "definitions": "Natural-number quotient q := m / n and remainder r := m % n satisfy m = n q + r and 0 ≤ r < n because n > 0. This is exactly the manuscript notation.",
+      "dependencies": "Lean uses ordinary Nat.div and Nat.mod and embeds the natural results into ℝ in the equality. These definitions agree with the upstream theorem’s expressions for m / n and m % n.",
+      "hypotheses": "The domain assumption 0 < n is enough for Euclidean division and yields r < n. The further assumption n < m gives q ≥ 1 in the posed region.",
+      "nonvacuity": "Euclidean division exists for each permitted positive n, including m = 2 and n = 1. The derived natural-number subtraction n−r has the usual integer value because r < n.",
+      "quantifiers": "For each integer parameter pair m,n in the original range, the quotient and remainder are uniquely determined. The Lean let bindings introduce no additional quantified choices.",
+      "scope_and_credit": "The quotient and remainder notation specifies Trureturing’s explicit answer to the original computation problem. The saved targetRegistration.priorCredit and reference with role prior-solution attribute the exact formula to the fixed upstream declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1, sin(qπ/m)=sin π=0 and r=0, giving 1. When r=0 generally, the second weighted term vanishes. All pairs with 1 ≤ n < m are retained.",
+      "clause": "exact-value",
+      "conclusion": "The Lean equality has the exact same left and right sides as the displayed answer, with equality giving the full supremum value. The fixed theorem establishes both the upper bound and an attaining pair via IsGreatest, so it resolves the requested computation.",
+      "definitions": "The weights are n−r and r and the sine angles are qπ/m and (q+1)π/m. The denominator is m sin(π/m), and Lean expresses the angles using α := π/m and casts the natural weights into ℝ.",
+      "dependencies": "The target uses only Mathlib’s real sine, π, real arithmetic, natural quotient and remainder, and supremum. The prepared proof specializes FiniteCircular.circularConstant_eq at the fixed revision, unfolding its quotient definitions.",
+      "hypotheses": "Since m ≥ 2, π/m lies in (0,π/2], so sin(π/m)>0 and the displayed real division is defined. Since r<n, natural subtraction n−r agrees with real subtraction after casting.",
+      "nonvacuity": "The quotient set is nonempty and bounded as in the preceding clause. The upstream proof explicitly witnesses its greatest element with extremalX and extremalY and bounds all candidates by quotient_le.",
+      "quantifiers": "The equality is asserted for every admissible m and n, with the previously defined q and r. It gives the full finite constant for each such pair.",
+      "scope_and_credit": "Li, Zhao and Li asked for the exact finite upper constant in Section 11(4). Theorem 3.4 of their paper gave an approximation bound, and Trureturing’s Blueprint Theorem 1.4 states the exact answer established by circularConstant_eq. The saved prior-solution reference identifies that contribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "26a3566bce898fd196e9a2a67e1d61666b0615449e22b69e0a358b12e79f2a68",
+  "repository": "lean4human/L4H-20261210-204558-DA0C-FiniteCircularVonNeumannJordanConstantBelowPhaseCount",
+  "reviewer_operation": "site-review-xKr5KE3OnGXqBgbbuMLs0fXYSrlKu1wchfxYIzxFM0o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete question in Section 11(4) of arXiv:2611.29266v1 is the computation of the optimized finite upper constant for complex sup-norm spaces in dimension n<m. Equation (3.1) specifies the full finite-phase quotient, while Section 3 requires m≥2 and a nonzero complex Banach space. The frozen README and Lean target include every admissible integer choice, the entire root-of-unity average, the exact pair exclusion and the supremum, and specify the exact quotient–remainder value supported by the fixed theorem. The two input languages agree formula by formula. Section 11(1)–(3), Remark 7.9 and the other remaining bounds concern distinct questions.",
+  "source_digest": "37f3a12cd9dbfc96d621cc67d8c14befea5f56026d1e2dcb1de0a111d929e937",
+  "target_id": "proposition"
+}
