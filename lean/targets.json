@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204558-DA0C-FiniteCircularVonNeumannJordanConstantBelowPhaseCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Equip $\\ell_\\infty^n=\\mathbb C^n$ with $\\lVert x\\rVert_\\infty=\\max_{0\\le j<n}|x_j|$ and put $\\omega_m=\\exp(2\\pi i/m)$. Compute the finite upper circular von Neumann–Jordan constant\n\n$$\nC_{\\mathrm{NJ}}^{[m]}(\\ell_\\infty^n)=\n\\sup_{(x,y)\\ne(0,0)}\n\\frac{\\frac{1}{m}\\sum_{k=0}^{m-1}\\lVert x+\\omega_m^k y\\rVert_\\infty^2}\n{\\lVert x\\rVert_\\infty^2+\\lVert y\\rVert_\\infty^2}.\n$$\n\nWrite $m=nq+r$ with $0\\le r<n$. Establish the following exact value.\n\n$$\nC_{\\mathrm{NJ}}^{[m]}(\\ell_\\infty^n)\n=1+\\frac{(n-r)\\sin(q\\pi/m)+r\\sin((q+1)\\pi/m)}{m\\sin(\\pi/m)}.\n$$",
+          "title": "Finite upper circular von Neumann–Jordan constant for complex sup-norm spaces of dimension below the phase count",
+          "value": "The exact value gives the smallest constant bounding the mean squared norm over the roots of unity by the sum of the two squared input norms, as a function of the dimension and the phase count."
+        },
+        "zh": {
+          "statement": "在 $\\ell_\\infty^n=\\mathbb C^n$ 上取范数 $\\lVert x\\rVert_\\infty=\\max_{0\\le j<n}|x_j|$，并令 $\\omega_m=\\exp(2\\pi i/m)$。计算如下定义的有限上圆周冯·诺依曼–若尔当常数。\n\n$$\nC_{\\mathrm{NJ}}^{[m]}(\\ell_\\infty^n)=\n\\sup_{(x,y)\\ne(0,0)}\n\\frac{\\frac{1}{m}\\sum_{k=0}^{m-1}\\lVert x+\\omega_m^k y\\rVert_\\infty^2}\n{\\lVert x\\rVert_\\infty^2+\\lVert y\\rVert_\\infty^2}.\n$$\n\n取商和余数使 $m=nq+r$，其中 $0\\le r<n$。证明该常数的精确值为\n\n$$\nC_{\\mathrm{NJ}}^{[m]}(\\ell_\\infty^n)\n=1+\\frac{(n-r)\\sin(q\\pi/m)+r\\sin((q+1)\\pi/m)}{m\\sin(\\pi/m)}.\n$$",
+          "title": "维数小于相位数时复上确界范数空间的有限上圆周冯·诺依曼–若尔当常数",
+          "value": "精确值给出单位根相位上的平均平方范数相对于两个输入的平方范数之和的最小上界系数，并刻画该系数对维数和相位数的依赖。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haiying Li",
+          "Yijia Zhao",
+          "Yongjin Li"
+        ],
+        "locator": "arXiv:2611.29266v1, 22 November 2026, Section 11, item (4), PDF page 29. The finite upper constant is defined in equation (3.1), PDF page 6.",
+        "path": "README.md",
+        "prior_credit": "Haiying Li, Yijia Zhao and Yongjin Li define the finite upper constant in equation (3.1), give an approximation bound in Theorem 3.4 and pose the exact computation in Section 11, item (4). The stated quotient–remainder formula and the explicit attaining pair come from Trureturing’s FiniteCircular.circularConstant_eq and its supporting theorems.",
+        "revision": "f3fa657404935d5c69c38cb8332e8324ddcfe34a",
+        "sha256": "37f3a12cd9dbfc96d621cc67d8c14befea5f56026d1e2dcb1de0a111d929e937"
+      },
+      "state": "preparing",
+      "target_digest": "3e110c08371d29f94ba772a9aaccc06307980056419810eec49d0af8840c958f"
+    }
+  }
 }
