@@ -24,6 +24,30 @@
           "value": "精确值给出单位根相位上的平均平方范数相对于两个输入的平方范数之和的最小上界系数，并刻画该系数对维数和相位数的依赖。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n=1, m=2 when allowed, r=0 and pairs with one zero component. The denominator is positive for every admitted vector pair, and the sine divisor is positive for m≥2.",
+        "correspondence": {
+          "conclusion": "For each permitted pair the target equates the supremum to the quotient–remainder sine expression stated by the fixed upstream theorem. Equality in this direction computes the constant.",
+          "correspondence": "The manuscript and target match equation (3.1) term by term. The root powers are indexed by Fin m, the quotient is averaged before dividing by the total norm square, and sSup optimizes over real quotient values. The right side follows the precise fixed upstream theorem statement.",
+          "definitions": "The carrier Fin n → ℂ, finite product norm, m-th root Complex.exp of 2πi/m, full Fin m sum and real supremum over all pairs except (0,0) implement the original definition. Natural division and remainder encode the displayed closed form.",
+          "hypotheses": "The complete parameter domain is m,n natural numbers with m ≥ 2 and 0 < n < m, equivalent to the manuscript’s integer constraints. No additional normalization or vector-pair restriction is imposed.",
+          "reviewer": "site-review-xKr5KE3OnGXqBgbbuMLs0fXYSrlKu1wchfxYIzxFM0o",
+          "scope": "The original Section 11(4) computation is covered in full. Other questions concerning continuous-phase constants, p-circular constants and Schatten classes are separately documented in the source review evidence. Original authors receive source credit and Trureturing receives prior-solution credit.",
+          "source_statement": "Section 11(4), page 29 of arXiv:2611.29266v1 asks to compute the finite upper constants of complex sup-norm spaces in the region n < m. Equation (3.1) defines the exact optimized quantity."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the proposition using finite products, complex arithmetic, finite sums, natural division and remainder, real sine and supremum. The prepared proof cites the fixed Trureturing theorem covering all positive dimensions and m≥2.",
+        "domains": "The scalar field is ℂ, vectors use Fin n with the sup norm, m and n are natural numbers satisfying the manuscript integer restrictions, and quotient values and supremum lie in ℝ.",
+        "evidence": {
+          "audit_sha256": "637ab2e77f1b43cb7e4ec92cdc7df38353436ae2f51ca022847921593e5a5537",
+          "owner_pull_request": 1,
+          "proposal_sha256": "26a3566bce898fd196e9a2a67e1d61666b0615449e22b69e0a358b12e79f2a68"
+        },
+        "nonvacuity": "Each m≥2 admits n=1. In every positive dimension a vector with constant coordinate one paired with zero witnesses an admitted quotient of 1. The universal triangle bound of 2 ensures a bounded nonempty set for the supremum.",
+        "preparer": "site-publication-f3fa657404935d5c69c38cb8332e8324ddcfe34a",
+        "reviewer": "site-review-xKr5KE3OnGXqBgbbuMLs0fXYSrlKu1wchfxYIzxFM0o",
+        "source_sha256": "37f3a12cd9dbfc96d621cc67d8c14befea5f56026d1e2dcb1de0a111d929e937",
+        "target_digest": "3e110c08371d29f94ba772a9aaccc06307980056419810eec49d0af8840c958f"
+      },
       "source": {
         "authors": [
           "Haiying Li",
@@ -36,7 +60,7 @@
         "revision": "f3fa657404935d5c69c38cb8332e8324ddcfe34a",
         "sha256": "37f3a12cd9dbfc96d621cc67d8c14befea5f56026d1e2dcb1de0a111d929e937"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3e110c08371d29f94ba772a9aaccc06307980056419810eec49d0af8840c958f"
     }
   }
